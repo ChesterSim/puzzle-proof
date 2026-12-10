@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proof of Puzzle: photograph credits</title>
+<meta name="description" content="The photographers, licences and source pages of the photographs on the Proof of Puzzle website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof of Puzzle: a jigsaw checker for puzzle lovers">
+<meta property="og:description" content="One photo of the finished jigsaw, two checks, a record you keep. The puzzle can go.">
+<meta property="og:image" content="/landing/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/landing/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/landing/assets/system.css">
+<link rel="stylesheet" href="/landing/assets/ui/cards.css">
+<link rel="stylesheet" href="/landing/assets/motion/motion.css">
+<link rel="stylesheet" href="/landing/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/landing/assets/layout/layout.css">
+<link rel="stylesheet" href="/landing/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
+  --p-accent: #d0106f; --p-accent-ink: #ffffff; --p-action: #d0106f; --p-action-ink: #ffffff;
+  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
+  --p-inv-accent: #d0106f; --p-inv-accent-ink: #ffffff; --p-inv-action: #d0106f; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="/landing/assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/landing/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/landing/assets/moments/moments.js">
+<link rel="modulepreload" href="/landing/assets/moments/lib.js">
+<link rel="modulepreload" href="/landing/assets/moments/pinned-chapters/moment.js">
+<style>
+  /* hero window: the app's history beside the open result */
+  .hero__window .inbox .t i { background-size: cover; background-position: center; }
+  .hero__window .d-msg--me img { display: block; width: 100%; max-width: 240px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
+  .hero__window .verdict b { display: block; }
+  .hero__window .verdict .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin-top: 8px; font-size: 12px; }
+  .hero__window .verdict .bar { height: 4px; border-radius: 4px; background: color-mix(in oklab, currentColor 18%, transparent); }
+  .hero__window .verdict .bar i { display: block; height: 100%; border-radius: 4px; background: var(--action); }
+  .hero__window .verdict em { font-style: normal; font-family: var(--font-mono); }
+
+  /* verdict cards: the app's result screen, small */
+  #verdicts .panel { --p-h: 300px; }
+  .vr { width: 100%; padding: 20px; display: grid; gap: 10px; justify-items: start; }
+  .vr__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--vr) 14%, white); color: var(--vr); }
+  .vr__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .vr__title { font-size: 15px; font-weight: 500; color: var(--vr); }
+  .vr__rows { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 13px; }
+  .vr__rows em { font-style: normal; font-family: var(--font-mono); font-weight: 500; color: var(--vr); }
+  .vr__bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: #ecebe8; }
+  .vr__bar i { display: block; height: 100%; border-radius: 4px; background: var(--vr); }
+  .vr__btn { width: 100%; margin-top: 4px; padding: 9px 12px; border-radius: 10px; background: #1c1917; color: #fafaf9; font-size: 13px; font-weight: 500; text-align: center; }
+  .vr--ok { --vr: #047857; } .vr--miss { --vr: #b45309; } .vr--no { --vr: #be123c; }
+  @media (max-width: 639px) { #verdicts .panel { --p-h: 220px; } }
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero__window .inbox .t:nth-of-type(3) i { background-position: 70% 85%; }
+  .close__word { font-size: clamp(40px, 8.4vw, 128px); white-space: nowrap; }
+  @media (max-width: 639px) { .close__word { font-size: 10vw; } }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-centre, close close-word, footer footer-dark, rhythm dark-band, buttons arrow, mark initial, grounds lit sand
+     palette card-pastels (off-white like a puzzle mat, one bright accent like box art), type geist
+     effect: painterly-landscape behind the hero window
+     moments: pinned-chapters in #how -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">P</span>Proof of Puzzle</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#how">Checks <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-4">
+              <p class="t-label">How a check works</p>
+              <a href="#how">Photograph it<span>The whole puzzle, edges in</span></a>
+              <a href="#how">Get the verdict<span>Two checks on one photo</span></a>
+              <a href="#how">Pass it on<span>The record stays with you</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">What you get back</p>
+              <a href="#verdicts">Verified complete<span>Every piece in place</span></a>
+              <a href="#verdicts">Incomplete<span>A piece is missing</span></a>
+              <a href="#verdicts">Not a jigsaw<span>A print, not pieces</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#verdicts">Verdicts</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/login">Sign in</a>
+      <a class="btn btn--primary" href="/login">Verify a puzzle</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <p><a class="link" href="/">Proof of Puzzle</a></p>
+  <section class="credits-list" id="credits" aria-labelledby="credits-h">
+    <h1 id="credits-h">Photograph credits</h1>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Puzzle_Neuschwanstein_Castle-_Germany.jpg">Giorgos ab1234</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Incomplete_gradient_pink_and_blue_jigsaw.jpg">Corinne Mildiner</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Puzzle_(Unsplash).jpg">Hans-Peter Gauster sloppyperfectionist</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_solving_2.jpg">kallerna</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_at_Pasila_Library.jpg">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Check your next finished puzzle</h2><p class="t-lead">Sign in with your email. No password needed.</p></div>
+        <a class="btn btn--primary" href="/login">Verify a puzzle<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Proof of Puzzle</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">P</span>Proof of Puzzle</a>
+          <p class="footer__lede">A jigsaw checker for your phone.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Checks</h3><ul><li><a href="#how">How it works</a></li><li><a href="#verdicts">Verdicts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Account</h3><ul><li><a href="/login">Sign in</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Proof of Puzzle</span>
+        <div class="socials"></div>
+        CREDITS_LINE
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/login">Verify a puzzle</a>
+</nav>
+<script type="module" src="/landing/assets/system.js"></script>
+<script type="module" src="/landing/assets/motion/motion.js"></script>
+<script type="module" src="/landing/assets/layout/layout.js"></script>
+</body>
+</html>

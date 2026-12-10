@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { CameraIcon } from "@phosphor-icons/react/ssr";
+import { CameraIcon, PuzzlePieceIcon } from "@phosphor-icons/react/ssr";
 import { listPuzzles } from "./puzzles/list";
-import { HistoryRow, Logo, focus, page, primary } from "./ui";
+import { HistoryRow, Logo, focus, inverse, page } from "./ui";
 
 export default async function Home() {
   const recent = await listPuzzles(2);
@@ -15,12 +15,13 @@ export default async function Home() {
         </form>
       </header>
 
-      <section className="flex flex-col gap-5 rounded-3xl border border-stone-200 bg-white p-6">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight">Finished a puzzle?</h1>
-          <p className="text-stone-600">Take one photo and we check that every piece is in place.</p>
+      <section className="relative flex flex-col gap-8 overflow-hidden rounded-3xl bg-stone-900 p-6 text-stone-50 motion-safe:animate-enter">
+        <PuzzlePieceIcon aria-hidden weight="fill" size={160} className="pointer-events-none absolute -top-8 -right-8 rotate-12 text-stone-800" />
+        <div className="relative flex flex-col gap-2">
+          <h1 className="text-3xl leading-[1.1] font-semibold tracking-tight text-balance">Finished a puzzle?</h1>
+          <p className="max-w-[26ch] text-pretty text-stone-300">Take one photo and we check that every piece is in place.</p>
         </div>
-        <Link href="/capture" className={primary}>
+        <Link href="/capture" className={`${inverse} relative`}>
           <CameraIcon weight="bold" size={20} />
           Verify a puzzle
         </Link>

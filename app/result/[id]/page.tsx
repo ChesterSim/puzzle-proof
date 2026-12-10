@@ -79,10 +79,10 @@ function Confidence({ label, prob, tone }: { label: string; prob: number | null;
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="text-sm">{label}</span>
-        <span className={`font-mono font-semibold ${tone.text}`}>{pct}%</span>
+        <span className={`font-mono font-semibold tabular-nums ${tone.text}`}>{pct}%</span>
       </div>
       <div className="h-1.5 rounded-full bg-stone-100">
-        <div className={`h-1.5 rounded-full ${tone.bar}`} style={{ width: `${pct}%` }} />
+        <div className={`h-1.5 origin-left rounded-full motion-safe:animate-grow ${tone.bar}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );
