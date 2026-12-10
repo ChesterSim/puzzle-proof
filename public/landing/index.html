@@ -23,10 +23,9 @@
     min-height:100svh; display:grid; grid-template-rows:auto 1fr auto;
     background:var(--bg); color:var(--ink);
     font:16px/1.5 "Geist", system-ui, sans-serif; -webkit-font-smoothing:antialiased;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:64px 64px; background-position:center;
+    /* jigsaw-cut tile: 2x2 pieces with alternating tabs */
+    background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'><path d='M0 0H24C26 6 20 14 32 14C44 14 38 6 40 0H64M64 0H88C90 6 84 14 96 14C108 14 102 6 104 0H128M0 64H24C26 58 20 50 32 50C44 50 38 58 40 64H64M64 64H88C90 70 84 78 96 78C108 78 102 70 104 64H128M0 0V24C6 26 14 20 14 32C14 44 6 38 0 40V64M0 64V88C6 90 14 84 14 96C14 108 6 102 0 104V128M64 0V24C70 26 78 20 78 32C78 44 70 38 64 40V64M64 64V88C58 90 50 84 50 96C50 108 58 102 64 104V128' fill='none' stroke='%23dcdcd7' stroke-width='1.25'/></svg>");
+    background-size:128px 128px; background-position:center;
   }
   body::before { /* fade the grid toward the edges */
     content:""; position:fixed; inset:0; pointer-events:none;
