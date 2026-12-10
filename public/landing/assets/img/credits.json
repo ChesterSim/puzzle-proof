@@ -1,0 +1,72 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f131060602-960.jpg",
+   "files": [
+    "photo-f131060602-500.jpg",
+    "photo-f131060602-960.jpg"
+   ],
+   "id": "f131060602",
+   "alt": "Incomplete gradient pink and blue jigsaw",
+   "by": "Corinne Mildiner",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Incomplete_gradient_pink_and_blue_jigsaw.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f112632319-500.jpg",
+   "files": [
+    "photo-f112632319-500.jpg"
+   ],
+   "id": "f112632319",
+   "alt": "Jigsaw puzzle solving 2",
+   "by": "kallerna",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_solving_2.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f133761218-960.jpg",
+   "files": [
+    "photo-f133761218-500.jpg",
+    "photo-f133761218-960.jpg"
+   ],
+   "id": "f133761218",
+   "alt": "Jigsaw puzzle at Pasila Library",
+   "by": "JIP",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_at_Pasila_Library.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f54863079-500.jpg",
+   "files": [
+    "photo-f54863079-500.jpg"
+   ],
+   "id": "f54863079",
+   "alt": "Puzzle Neuschwanstein Castle- Germany",
+   "by": "Giorgos ab1234",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Puzzle_Neuschwanstein_Castle-_Germany.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f62061549-500.jpg",
+   "files": [
+    "photo-f62061549-500.jpg"
+   ],
+   "id": "f62061549",
+   "alt": "Puzzle (Unsplash)",
+   "by": "Hans-Peter Gauster sloppyperfectionist",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Puzzle_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

@@ -28,8 +28,8 @@ export default function LoginPage() {
     return (
       <main className={page}>
         <Logo />
-        <div className="mt-10 flex flex-col gap-3">
-          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight">Check your inbox</h1>
+        <div className="mt-10 flex flex-col gap-3 motion-safe:animate-enter">
+          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance">Check your inbox</h1>
           <p className="text-stone-600">
             We sent a sign-in link to <span className="font-semibold text-stone-900">{email}</span>. Open it on this device.
           </p>
@@ -48,8 +48,8 @@ export default function LoginPage() {
   return (
     <main className={page}>
       <Logo />
-      <div className="mt-10 flex flex-col gap-3">
-        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight">Prove you finished it.</h1>
+      <div className="mt-10 flex flex-col gap-3 motion-safe:animate-enter">
+        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance">Prove you finished it.</h1>
         <p className="text-stone-600">Snap your finished jigsaw and get a verified record that every piece is in place.</p>
       </div>
       <form onSubmit={onSubmit} className={bottom}>
