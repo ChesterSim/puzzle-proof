@@ -1,57 +1,40 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
-import { verdicts } from "../result/verdict-label";
+import { CameraIcon } from "@phosphor-icons/react/ssr";
+import { HistoryRow, TopBar, page, primary } from "../ui";
+import { listPuzzles } from "./list";
 
 export default async function PuzzlesPage() {
-  const supabase = await createClient();
-  const { data: rows } = await supabase
-    .from("verifications")
-    .select("*")
-    .order("created_at", { ascending: false });
-  const list = rows ?? [];
-
-  const { data: signed } = list.length
-    ? await supabase.storage.from("puzzle-photos").createSignedUrls(list.map((r) => r.photo_path), 600)
-    : { data: [] };
-  const urls = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
+  const list = await listPuzzles();
+  const verify = (
+    <Link href="/capture" className={primary}>
+      <CameraIcon weight="bold" size={20} />
+      Verify a puzzle
+    </Link>
+  );
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col gap-4 p-6">
-      <Link href="/" className="text-gray-600 underline">Home</Link>
-      <h1 className="text-3xl font-bold">My puzzles</h1>
+    <main className={`${page} pb-0`}>
+      <TopBar href="/" kind="back" title="My puzzles" />
       {list.length === 0 ? (
         <>
-          <p className="text-gray-700">You have not verified any puzzles yet.</p>
-          <Link href="/capture" className="rounded-lg bg-black px-4 py-4 text-center text-lg font-semibold text-white">
-            Verify a puzzle
-          </Link>
+          <div className="flex flex-1 flex-col items-center justify-center gap-1.5 text-center">
+            <h2 className="text-xl font-semibold tracking-tight">No puzzles yet</h2>
+            <p className="text-stone-600">Your verified puzzles show up here.</p>
+          </div>
+          <div className="pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">{verify}</div>
         </>
       ) : (
-        <ul className="flex flex-col gap-3">
-          {list.map((row) => {
-            const verdict = verdicts[row.status];
-            const url = urls.get(row.photo_path);
-            const date = new Date(row.created_at);
-            return (
-              <li key={row.id}>
-                <Link href={`/result/${row.id}`} className="flex items-center gap-3 rounded-lg border border-gray-200 p-2">
-                  {url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={url} alt="" className="h-16 w-16 rounded object-cover" />
-                  ) : (
-                    <div className="h-16 w-16 rounded bg-gray-200" />
-                  )}
-                  <div>
-                    <p className={`font-semibold ${verdict.color}`}>{verdict.label}</p>
-                    <p className="text-sm text-gray-600">
-                      {date.toLocaleDateString()} {date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <p className="mb-4 text-sm text-stone-600">
+            {list.length} {list.length === 1 ? "submission" : "submissions"}, newest first
+          </p>
+          <ul className="flex flex-col gap-2.5">
+            {list.map(({ row, url }) => (
+              <li key={row.id}><HistoryRow row={row} url={url} /></li>
+            ))}
+          </ul>
+          <div className="sticky bottom-0 mt-auto bg-stone-50 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">{verify}</div>
+        </>
       )}
     </main>
   );

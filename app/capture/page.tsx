@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { ArrowCounterClockwiseIcon, CameraIcon, CheckIcon, PuzzlePieceIcon } from "@phosphor-icons/react/ssr";
 import { createClient } from "@/lib/supabase/client";
+import { PhotoFrame, Spinner, TopBar, VerdictHeader, bottom, card, page, primary, secondary } from "../ui";
 
 const MAX_EDGE = 1600;
 const TARGET_BYTES = 1024 * 1024;
@@ -39,7 +40,7 @@ export default function CapturePage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
+  const [phase, setPhase] = useState<"prepare" | "upload" | "verify" | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
   // Survives retries so we resume at the step that failed.
   const job = useRef<{ id: string; userId: string; path: string; done: Step[] } | null>(null);
@@ -51,7 +52,7 @@ export default function CapturePage() {
     e.target.value = "";
     if (!file) return;
     setFailure(null);
-    setBusy("Preparing your photo...");
+    setPhase("prepare");
     try {
       const out = await resize(file);
       setBlob(out);
@@ -60,7 +61,7 @@ export default function CapturePage() {
     } catch {
       setFailure({ message: "We could not read this photo. Try another one.", retry: false });
     } finally {
-      setBusy(null);
+      setPhase(null);
     }
   }
 
@@ -86,7 +87,7 @@ export default function CapturePage() {
     const supabase = createClient();
     try {
       if (!job.current) {
-        setBusy("Getting ready...");
+        setPhase("upload");
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) {
           router.push("/login");
@@ -98,7 +99,7 @@ export default function CapturePage() {
       const { id, userId, path, done } = job.current;
 
       if (!done.includes("insert")) {
-        setBusy("Saving...");
+        setPhase("upload");
         const { error } = await supabase
           .from("verifications")
           .insert({ id, user_id: userId, photo_path: path, status: "pending" });
@@ -107,7 +108,7 @@ export default function CapturePage() {
       }
 
       if (!done.includes("upload")) {
-        setBusy("Uploading your photo...");
+        setPhase("upload");
         const { error } = await supabase.storage
           .from("puzzle-photos")
           .upload(path, blob, { contentType: "image/jpeg" });
@@ -115,7 +116,7 @@ export default function CapturePage() {
         done.push("upload");
       }
 
-      setBusy("Checking your puzzle...");
+      setPhase("verify");
       const res = await fetch("/api/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -134,60 +135,86 @@ export default function CapturePage() {
     } catch (err) {
       setFailure({ message: errorMessage(err), retry: true });
     } finally {
-      setBusy(null);
+      setPhase(null);
     }
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col gap-4 p-6">
-      <Link href="/" className="py-2 text-gray-600 underline">← Home</Link>
-      <h1 className="text-3xl font-bold">Take the photo</h1>
+    <main className={page}>
+      <TopBar href="/" kind="close" title={preview ? "Check your photo" : "Take a photo"} />
 
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPick} />
       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPick} />
 
-      {preview ? (
+      {failure ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview} alt="Your puzzle photo" className="w-full rounded-lg border border-gray-200" />
-          <p className="text-sm text-gray-600">Size: {Math.round(blob!.size / 1024)} KB</p>
+          {preview && <PhotoFrame src={preview} alt="Your puzzle photo" className="mx-auto mb-6 w-44" />}
+          <div role="alert"><VerdictHeader status="error" message={failure.message} /></div>
+          <div className={bottom}>
+            {failure.retry && (
+              <button onClick={submit} className={primary}>
+                <ArrowCounterClockwiseIcon weight="bold" size={20} />
+                Try again
+              </button>
+            )}
+            <button onClick={retake} className={failure.retry ? secondary : primary}>Retake photo</button>
+          </div>
         </>
       ) : (
-        <p className="text-gray-600">Take a photo of your finished puzzle from straight above.</p>
-      )}
-
-      {busy && <p role="status" className="py-2 text-center text-lg font-semibold">{busy}</p>}
-
-      {failure && (
-        <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-800">
-          <p>{failure.message}</p>
-          {failure.retry && (
-            <button onClick={submit} className="mt-3 w-full rounded-lg bg-red-700 px-4 py-3 font-semibold text-white">
-              Retry
-            </button>
+        <>
+          {preview ? (
+            <PhotoFrame src={preview} alt="Your puzzle photo" className={phase ? "opacity-60" : ""} />
+          ) : (
+            <div className="rounded-2xl bg-[#D6C3A5] p-3">
+              <div className="grid aspect-[4/3] place-items-center rounded-lg bg-stone-50/40 text-stone-700">
+                {phase === "prepare" ? <Spinner label="Preparing your photo" /> : <PuzzlePieceIcon weight="bold" size={20} />}
+              </div>
+            </div>
           )}
-        </div>
-      )}
 
-      {!busy && (preview ? (
-        <div className="flex gap-3">
-          <button onClick={retake} className="flex-1 rounded-lg border border-gray-300 px-4 py-4 text-lg font-semibold">
-            Retake
-          </button>
-          <button onClick={submit} className="flex-1 rounded-lg bg-black px-4 py-4 text-lg font-semibold text-white">
-            Submit
-          </button>
-        </div>
-      ) : (
-        <>
-          <button onClick={() => cameraRef.current?.click()} className="rounded-lg bg-black px-4 py-4 text-lg font-semibold text-white">
-            Take photo
-          </button>
-          <button onClick={() => fileRef.current?.click()} className="rounded-lg border border-gray-300 px-4 py-4 text-lg font-semibold">
-            Choose a file
-          </button>
+          {phase === "upload" || phase === "verify" ? (
+            <div className="mt-6 flex flex-col gap-3">
+              <h2 className="text-lg font-semibold tracking-tight">Checking your puzzle…</h2>
+              <ol className={`${card} flex flex-col gap-3`}>
+                <li className="flex items-center gap-3">
+                  {phase === "upload" ? <Spinner label="Uploading" /> : <CheckIcon weight="bold" size={20} className="text-emerald-600" />}
+                  {phase === "upload" ? "Uploading photo" : "Photo uploaded"}
+                </li>
+                <li className={`flex items-center gap-3 ${phase === "upload" ? "text-stone-600" : ""}`}>
+                  {phase === "verify" ? <Spinner label="Checking pieces" /> : <span className="size-5 rounded-full border-[3px] border-stone-200" />}
+                  Checking pieces
+                </li>
+              </ol>
+            </div>
+          ) : (
+            <ul className="mt-6 flex flex-col gap-3">
+              {["Whole puzzle in frame, edges included", "Even light, no glare"].map((tip) => (
+                <li key={tip} className="flex items-center gap-3">
+                  <CheckIcon weight="bold" size={20} className="text-emerald-600" />
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className={bottom}>
+            {preview ? (
+              <div className="flex gap-2.5">
+                <button onClick={retake} disabled={!!phase} className={`${secondary} flex-1`}>Retake</button>
+                <button onClick={submit} disabled={!!phase} className={`${primary} flex-2`}>Submit</button>
+              </div>
+            ) : (
+              <>
+                <button onClick={() => cameraRef.current?.click()} disabled={!!phase} className={primary}>
+                  <CameraIcon weight="bold" size={20} />
+                  Take photo
+                </button>
+                <button onClick={() => fileRef.current?.click()} disabled={!!phase} className={secondary}>Choose a file</button>
+              </>
+            )}
+          </div>
         </>
-      ))}
+      )}
     </main>
   );
 }

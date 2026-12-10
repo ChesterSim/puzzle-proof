@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { primary } from "../../ui";
 
-export default function RetryButton({ id }: { id: string }) {
+export default function RetryButton({ id, icon }: { id: string; icon: React.ReactNode }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,15 +32,12 @@ export default function RetryButton({ id }: { id: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <button
-        onClick={retry}
-        disabled={busy}
-        className="rounded-lg bg-black px-4 py-4 text-lg font-semibold text-white disabled:opacity-50"
-      >
-        {busy ? "Checking..." : "Check again"}
+    <>
+      {error && <p role="alert" className="text-center text-sm text-rose-700">{error}</p>}
+      <button onClick={retry} disabled={busy} className={primary}>
+        {!busy && icon}
+        {busy ? "Checking…" : "Try again"}
       </button>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
-    </div>
+    </>
   );
 }

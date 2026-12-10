@@ -1,23 +1,44 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { CameraIcon } from "@phosphor-icons/react/ssr";
+import { listPuzzles } from "./puzzles/list";
+import { HistoryRow, Logo, focus, page, primary } from "./ui";
 
 export default async function Home() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const recent = await listPuzzles(2);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-4 p-6">
-      <h1 className="text-3xl font-bold">Proof of Puzzle</h1>
-      <p className="text-gray-600">Signed in as {user?.email}</p>
-      <Link href="/capture" className="rounded-lg bg-black px-4 py-4 text-center text-lg font-semibold text-white">
-        Verify a puzzle
-      </Link>
-      <Link href="/puzzles" className="rounded-lg border border-gray-300 px-4 py-4 text-center text-lg font-semibold">
-        My puzzles
-      </Link>
-      <form action="/auth/signout" method="post">
-        <button className="w-full py-3 text-gray-600 underline">Sign out</button>
-      </form>
+    <main className={page}>
+      <header className="mb-6 flex h-11 items-center justify-between">
+        <Logo />
+        <form action="/auth/signout" method="post">
+          <button className={`rounded-lg text-sm font-semibold text-stone-600 hover:text-stone-900 ${focus}`}>Sign out</button>
+        </form>
+      </header>
+
+      <section className="flex flex-col gap-5 rounded-3xl border border-stone-200 bg-white p-6">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-2xl font-semibold tracking-tight">Finished a puzzle?</h1>
+          <p className="text-stone-600">Take one photo and we check that every piece is in place.</p>
+        </div>
+        <Link href="/capture" className={primary}>
+          <CameraIcon weight="bold" size={20} />
+          Verify a puzzle
+        </Link>
+      </section>
+
+      {recent.length > 0 && (
+        <section className="mt-8 flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-semibold tracking-tight">Recent</h2>
+            <Link href="/puzzles" className={`rounded-lg text-sm font-semibold text-stone-600 hover:text-stone-900 ${focus}`}>See all</Link>
+          </div>
+          <ul className="flex flex-col gap-2.5">
+            {recent.map(({ row, url }) => (
+              <li key={row.id}><HistoryRow row={row} url={url} /></li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

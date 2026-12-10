@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { Logo, bottom, focus, page, primary } from "../ui";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -23,32 +24,56 @@ export default function LoginPage() {
     }
   }
 
+  if (state === "sent") {
+    return (
+      <main className={page}>
+        <Logo />
+        <div className="mt-10 flex flex-col gap-3">
+          <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight">Check your inbox</h1>
+          <p className="text-stone-600">
+            We sent a sign-in link to <span className="font-semibold text-stone-900">{email}</span>. Open it on this device.
+          </p>
+        </div>
+        <button
+          onClick={() => setState("idle")}
+          className={`mt-6 self-start rounded-lg font-semibold underline underline-offset-4 ${focus}`}
+        >
+          Use a different email
+        </button>
+      </main>
+    );
+  }
+
+  const invalid = state === "error";
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 p-6">
-      <h1 className="text-3xl font-bold">Proof of Puzzle</h1>
-      {state === "sent" ? (
-        <p>Check your email for a sign-in link. Open it on this device.</p>
-      ) : (
-        <form onSubmit={onSubmit} className="flex flex-col gap-3">
-          <label htmlFor="email" className="font-medium">Email</label>
+    <main className={page}>
+      <Logo />
+      <div className="mt-10 flex flex-col gap-3">
+        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight">Prove you finished it.</h1>
+        <p className="text-stone-600">Snap your finished jigsaw and get a verified record that every piece is in place.</p>
+      </div>
+      <form onSubmit={onSubmit} className={bottom}>
+        <div className="flex flex-col">
+          <label htmlFor="email" className="mb-1.5 text-sm font-semibold">Email</label>
           <input
             id="email"
             type="email"
             required
             autoComplete="email"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-lg border border-gray-300 px-4 py-3 text-base"
+            aria-invalid={invalid}
+            aria-describedby={invalid ? "email-error" : undefined}
+            className={`h-13 rounded-2xl border bg-white px-4 text-base placeholder:text-stone-500 ${invalid ? "border-rose-600" : "border-stone-300"} ${focus}`}
           />
-          <button
-            disabled={state === "sending"}
-            className="rounded-lg bg-black px-4 py-3 font-semibold text-white disabled:opacity-50"
-          >
-            {state === "sending" ? "Sending..." : "Send magic link"}
-          </button>
-          {state === "error" && <p className="text-red-600">{error}</p>}
-        </form>
-      )}
+          {invalid && <p id="email-error" role="alert" className="mt-1.5 text-sm text-rose-700">{error}</p>}
+        </div>
+        <button disabled={state === "sending"} className={primary}>
+          {state === "sending" ? "Sending…" : "Email me a link"}
+        </button>
+        <p className="text-center text-sm text-stone-600">No password needed.</p>
+      </form>
     </main>
   );
 }
