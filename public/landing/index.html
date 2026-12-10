@@ -38,8 +38,6 @@
   .link { color:var(--muted); text-decoration:none; padding:12px 4px; transition:color .2s; }
   .link:hover { color:var(--ink); }
   main { display:grid; place-content:center; justify-items:center; text-align:center; gap:28px; padding-block:48px; }
-  .tag { font:500 13px/1 "Geist Mono", monospace; color:var(--muted); letter-spacing:.02em; text-transform:uppercase; display:flex; align-items:center; gap:10px; }
-  .tag::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent); }
   h1 { font-weight:500; font-size:clamp(44px, 7.4vw, 96px); line-height:.98; letter-spacing:-.045em; max-width:12ch; text-wrap:balance; }
   p.lead { color:var(--muted); font-size:clamp(17px, 1.6vw, 19px); max-width:44ch; text-wrap:pretty; }
   .btn {
@@ -69,7 +67,6 @@
   <a class="link" href="/login">Sign in</a>
 </header>
 <main>
-  <span class="tag in">Two checks on one photo</span>
   <h1 class="in">You like jigsaws, not keeping them.</h1>
   <p class="lead in">Photograph your finished jigsaw. We check every piece is in place and keep the record, so you can pass the puzzle on.</p>
   <a class="btn in" href="/login">Verify a puzzle
