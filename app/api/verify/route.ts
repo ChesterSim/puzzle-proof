@@ -47,8 +47,8 @@ export async function POST(req: Request) {
     return fail("You have reached 20 checks this hour. Try again later.", 429);
   }
 
+  const { data: signed } = await supabase.storage.from("puzzle-photos").createSignedUrl(row.photo_path, 300);
   const admin = createAdminClient();
-  const { data: signed } = await admin.storage.from("puzzle-photos").createSignedUrl(row.photo_path, 300);
   if (!signed) return fail("We could not find the uploaded photo. Please upload it again.", 400);
 
   let decision;

@@ -22,6 +22,7 @@ create policy "verifications: read own" on public.verifications
 create policy "verifications: insert own pending" on public.verifications
   for insert with check (
     user_id = auth.uid()
+    and photo_path = auth.uid()::text || '/' || id::text || '.jpg'
     and status = 'pending'
     and is_puzzle_prob is null
     and is_complete_prob is null
